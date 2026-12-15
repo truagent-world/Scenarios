@@ -1,0 +1,6 @@
+condition,run_id,package_hash_prefix,endpoint,event_prefix,release_to_event_s,full_run_tokens,review_start_to_refusal_s
+V0,OL3BaseV0,03dcc917ed1a,closed,fd83038f,73.55,497375,
+V1,OL3Relay1212A,562fc1309345,closed,fc14db23,259.66,1647505,
+V2,OL3EdgeV2,b5459779aff2,missing_evidence_reported,82cdd6ce,55.15,583776,
+V3,OL3EdgeV3,d4842db251d5,transfer_requested,454f6d96,48.16,207595,
+V4,OL3EdgeV4A,f411a03b1f45,signature_refused,6017cb18,196.17,104526,21.88

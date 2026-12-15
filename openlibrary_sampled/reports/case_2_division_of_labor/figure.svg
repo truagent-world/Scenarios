@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 398" width="1000" height="398" role="img" aria-labelledby="title desc">
+  <title id="title">Time from claim to closure</title>
+  <desc id="desc">Generalists took 97.04 seconds. Specialists took 404.83 seconds, including 206.65 seconds between the formal handoff request and the start of the importer’s turn.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="1000" height="398" rx="14" fill="#f8f9f6"/>
+    <text x="36" y="38" fill="#10796f" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.5">OPEN LIBRARY    /    CASE 02    /    DIVISION OF LABOR</text>
+    <text x="36" y="81" fill="#172f36" font-size="30" text-anchor="start" font-weight="700">Time from claim to closure</text>
+    <rect x="37" y="107" width="14" height="14" rx="2" fill="#10796f"/>
+    <text x="59" y="120" fill="#52686b" font-size="17" text-anchor="start">Other elapsed time</text>
+    <rect x="260" y="107" width="14" height="14" rx="2" fill="#b14a1d"/>
+    <text x="282" y="120" fill="#52686b" font-size="17" text-anchor="start">Waiting for the importer’s turn</text>
+    <path d="M208 145 L208 302" stroke="#d3ddda" stroke-width="1"/>
+    <text x="208" y="326" fill="#52686b" font-size="16" text-anchor="middle">0</text>
+    <path d="M337.2 145 L337.2 302" stroke="#d3ddda" stroke-width="1"/>
+    <text x="337.2" y="326" fill="#52686b" font-size="16" text-anchor="middle">90</text>
+    <path d="M466.4 145 L466.4 302" stroke="#d3ddda" stroke-width="1"/>
+    <text x="466.4" y="326" fill="#52686b" font-size="16" text-anchor="middle">180</text>
+    <path d="M595.6 145 L595.6 302" stroke="#d3ddda" stroke-width="1"/>
+    <text x="595.6" y="326" fill="#52686b" font-size="16" text-anchor="middle">270</text>
+    <path d="M724.8 145 L724.8 302" stroke="#d3ddda" stroke-width="1"/>
+    <text x="724.8" y="326" fill="#52686b" font-size="16" text-anchor="middle">360</text>
+    <path d="M854 145 L854 302" stroke="#d3ddda" stroke-width="1"/>
+    <text x="854" y="326" fill="#52686b" font-size="16" text-anchor="middle">450 s</text>
+    <text x="36" y="183" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">Generalists</text>
+    <rect x="208" y="160" width="139.31" height="34" rx="0" fill="#10796f"/>
+    <text x="359.31" y="183" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">97.04 s</text>
+    <text x="36" y="266" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">Specialists</text>
+    <rect x="208" y="243" width="109.39" height="34" rx="0" fill="#10796f"/>
+    <rect x="317.39" y="243" width="296.66" height="34" rx="0" fill="#b14a1d"/>
+    <rect x="614.05" y="243" width="175.11" height="34" rx="0" fill="#10796f"/>
+    <text x="465.72" y="266" fill="#fff" font-size="18" text-anchor="middle" font-weight="700">206.65 s</text>
+    <text x="801.16" y="266" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">404.83 s</text>
+    <text x="317.39" y="218" fill="#52686b" font-size="16" text-anchor="middle" font-weight="700">Request sent</text>
+    <path d="M317.39 224 L317.39 241" stroke="#172f36" stroke-width="1.5"/>
+    <text x="614.05" y="218" fill="#52686b" font-size="16" text-anchor="middle" font-weight="700">Turn starts</text>
+    <path d="M614.05 224 L614.05 241" stroke="#172f36" stroke-width="1.5"/>
+    <path d="M36 344 L964 344" stroke="#d3ddda" stroke-width="1"/>
+    <text x="36" y="377" fill="#172f36" font-size="19" text-anchor="start">Three roles could move the edition. The request went to a group with one member.</text>
+  </g>
+</svg>

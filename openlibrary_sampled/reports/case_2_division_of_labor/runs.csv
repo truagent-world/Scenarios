@@ -1,0 +1,5 @@
+phase,team,batch,run_id,package_hash_prefix,queue_close_event_prefix,queue_close_s,tokens_at_queue_close,full_run_tokens,failed_claims,ticket4_handling_s,ticket4_claim_event_prefix,ticket4_close_event_prefix,handoff_request_event_prefix,handoff_turn_event_prefix,handoff_wait_s
+primary,five_generalists,c2_b_scope01,OLP4c1d4d5752534bb0_1,27c163231b7b,2608f515,392.0,7953543,8171728,6,97.04,c961323a,4fef5775,,,
+primary,five_specialists,c2_bp_scope01,OLP51c5e066c8da495a_1,d4bef090d754,4caab0e3,512.9,17807099,18185040,1,404.83,a2a1b6bc,4caab0e3,d49efbc7,9d710dbd,206.65
+exploratory,five_generalists,c2_b01,OLP7095c760b2604803_1,6ede9d39a4f8,5d281ff4,371.4,9154063,9243024,,,,,,,
+exploratory,five_specialists,c2_bp01,OLPde3f599dbb264d0f_1,59ed5f69b0c3,92d28d53,440.5,16231512,54163400,,,,,,,

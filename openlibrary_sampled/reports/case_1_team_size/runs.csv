@@ -1,0 +1,3 @@
+team,batch,run_id,package_hash_prefix,queue_close_event_prefix,queue_close_s,tokens_at_queue_close,full_run_tokens,failed_claims,ticket4_wait_s,ticket4_handling_s,ticket4_release_event_prefix,ticket4_claim_event_prefix,original_tickets_passed
+one_generalist,c1_a01,OLP251f14cf0e08425d_1,d762fee11880,fe7bfd43,944.6,7334545,7590025,0,420.60,65.05,8005cd50,0bb31d97,6
+five_generalists,c1_b01,OLP58f6bb5f832d4e1e_1,295f146c05ba,fc16a640,387.3,8547158,8690461,13,5.40,47.07,9fa66986,26c743c2,6

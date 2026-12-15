@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 395" width="1000" height="395" role="img" aria-labelledby="title desc">
+  <title id="title">Time to close each of ten successful merges</title>
+  <desc id="desc">Each circle marks a trial. Five normal trials took 52.05 to 58.69 seconds. Five outage trials took 90.03 to 216.31 seconds. The slowest included 12 retries.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="1000" height="395" rx="14" fill="#f8f9f6"/>
+    <text x="36" y="38" fill="#10796f" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.5">OPEN LIBRARY    /    CASE 03    /    REPEATABILITY</text>
+    <text x="36" y="81" fill="#172f36" font-size="30" text-anchor="start" font-weight="700">Time to close each of ten successful merges</text>
+    <text x="36" y="119" fill="#52686b" font-size="18" text-anchor="start">Each dot represents one run. The vertical marks show group medians.</text>
+    <path d="M200 145 L200 291" stroke="#d3ddda" stroke-width="1"/>
+    <text x="200" y="315" fill="#52686b" font-size="16" text-anchor="middle">0</text>
+    <path d="M384.5 145 L384.5 291" stroke="#d3ddda" stroke-width="1"/>
+    <text x="384.5" y="315" fill="#52686b" font-size="16" text-anchor="middle">60</text>
+    <path d="M569 145 L569 291" stroke="#d3ddda" stroke-width="1"/>
+    <text x="569" y="315" fill="#52686b" font-size="16" text-anchor="middle">120</text>
+    <path d="M753.5 145 L753.5 291" stroke="#d3ddda" stroke-width="1"/>
+    <text x="753.5" y="315" fill="#52686b" font-size="16" text-anchor="middle">180</text>
+    <path d="M938 145 L938 291" stroke="#d3ddda" stroke-width="1"/>
+    <text x="938" y="315" fill="#52686b" font-size="16" text-anchor="middle">240 s</text>
+    <text x="36" y="186" fill="#172f36" font-size="20" text-anchor="start" font-weight="700">Normal</text>
+    <path d="M200 181 L938 181" stroke="#d3ddda" stroke-width="1"/>
+    <circle cx="380.47" cy="191" r="7.4" fill="#fff"/>
+    <circle cx="380.47" cy="191" r="6.4" fill="#10796f"/>
+    <circle cx="370.29" cy="162" r="7.4" fill="#fff"/>
+    <circle cx="370.29" cy="162" r="6.4" fill="#10796f"/>
+    <circle cx="369.45" cy="201" r="7.4" fill="#fff"/>
+    <circle cx="369.45" cy="201" r="6.4" fill="#10796f"/>
+    <circle cx="360.06" cy="171" r="7.4" fill="#fff"/>
+    <circle cx="360.06" cy="171" r="6.4" fill="#10796f"/>
+    <circle cx="375.2" cy="181" r="7.4" fill="#fff"/>
+    <circle cx="375.2" cy="181" r="6.4" fill="#10796f"/>
+    <path d="M370.29 152 L370.29 210" stroke="#172f36" stroke-width="2"/>
+    <text x="409.29" y="187" fill="#10796f" font-size="18" text-anchor="start" font-weight="700">55.38 s median</text>
+    <text x="36" y="259" fill="#172f36" font-size="20" text-anchor="start" font-weight="700">Outage</text>
+    <path d="M200 254 L938 254" stroke="#d3ddda" stroke-width="1"/>
+    <circle cx="490.95" cy="268" r="7.4" fill="#fff"/>
+    <circle cx="490.95" cy="268" r="6.4" fill="#b14a1d"/>
+    <circle cx="865.16" cy="254" r="7.4" fill="#fff"/>
+    <circle cx="865.16" cy="254" r="6.4" fill="#b14a1d"/>
+    <circle cx="484.35" cy="246" r="7.4" fill="#fff"/>
+    <circle cx="484.35" cy="246" r="6.4" fill="#b14a1d"/>
+    <circle cx="510.74" cy="251" r="7.4" fill="#fff"/>
+    <circle cx="510.74" cy="251" r="6.4" fill="#b14a1d"/>
+    <circle cx="476.84" cy="260" r="7.4" fill="#fff"/>
+    <circle cx="476.84" cy="260" r="6.4" fill="#b14a1d"/>
+    <path d="M490.95 225 L490.95 283" stroke="#172f36" stroke-width="2"/>
+    <text x="529.95" y="260" fill="#b14a1d" font-size="18" text-anchor="start" font-weight="700">94.62 s median</text>
+    <text x="865.16" y="218" fill="#b14a1d" font-size="18" text-anchor="middle" font-weight="700">216.31 s</text>
+    <path d="M865.16 225 L865.16 244" stroke="#b14a1d" stroke-width="1.4"/>
+    <path d="M36 343 L964 343" stroke="#d3ddda" stroke-width="1"/>
+    <text x="36" y="374" fill="#172f36" font-size="19" text-anchor="start">The slowest outage run included 12 retries before the service was restored.</text>
+  </g>
+</svg>

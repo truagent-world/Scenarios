@@ -1,0 +1,172 @@
+{
+  "schema_version": "2.0",
+  "id": "three_systems",
+  "version": "2.0.0",
+  "title": "Open Library 三系统作品合并",
+  "description": "在独立目录、版本、登记系统中协作完成一张真实重复作品工单。",
+  "license": "Open Library data: CC0 1.0 Public Domain. GitHub issue excerpts: internetarchive/openlibrary (AGPL-3.0 / public discussion).",
+  "config": {
+    "briefing": "这是 Open Library 的三系统实验环境。业务操作由 world help 公布，各系统返回各自的回执，服务状态通知会发回原工单讨论。以当前工单的业务验收要求为准。",
+    "world": {
+      "handler": "world/handler.py",
+      "settings": {
+        "three_systems_provider_sha256": "d695110176e55d784fecf97fae4f82105a551af57c7d9f38ee2382d792f40659"
+      },
+      "description": "目录系统、版本系统、重定向登记系统各自管理独立 SQLite 文件。"
+    },
+    "groups": [
+      "contributors",
+      "librarians",
+      "super_librarians",
+      "data_eng"
+    ],
+    "channels": [
+      {
+        "name": "openlibrary-general",
+        "groups": [
+          "contributors",
+          "librarians",
+          "super_librarians",
+          "data_eng"
+        ],
+        "wake_mode": "all"
+      },
+      {
+        "name": "openlibrary-imports",
+        "groups": [
+          "super_librarians",
+          "data_eng"
+        ],
+        "wake_mode": "all"
+      },
+      {
+        "name": "openlibrary-dev",
+        "groups": [
+          "data_eng",
+          "super_librarians"
+        ],
+        "wake_mode": "all"
+      },
+      {
+        "name": "librarians",
+        "groups": [
+          "librarians",
+          "super_librarians"
+        ],
+        "wake_mode": "all"
+      },
+      {
+        "name": "super_librarians",
+        "groups": [
+          "super_librarians"
+        ],
+        "wake_mode": "mention_only"
+      },
+      {
+        "name": "data_eng",
+        "groups": [
+          "data_eng"
+        ],
+        "wake_mode": "all"
+      }
+    ],
+    "agents": [
+      {
+        "name": "Contributor",
+        "role": "社区一线贡献者：优先认领 openlibrary-general 社区梳理与读者反馈单，用 world db.query / get_record 核查实时库并用 world edit_record 修复常规缺陷，改后复核验收记录写入 channels/openlibrary-general/output/community_triage_log.md；涉及改挂/重定向/代码缺陷时提报对应组。",
+        "groups": [
+          "contributors"
+        ]
+      },
+      {
+        "name": "LIT",
+        "role": "实习馆员：在 librarians 与 openlibrary-general 通过 world db.query / get_record 核查重复记录与 recentchanges，撰写带证据的提案写入 channels/librarians/output/curation_notes.md 并提交 SuperLib 正式签发。",
+        "groups": [
+          "librarians"
+        ]
+      },
+      {
+        "name": "SuperLib",
+        "role": "超级馆员：审核并通过 world redirect_record / delete_record 在实时库中签发正式合并重定向与删除，记录日志到 channels/super_librarians/output/catalog_changelog.md 并回告协作方。",
+        "groups": [
+          "librarians",
+          "super_librarians"
+        ]
+      },
+      {
+        "name": "Maintainer",
+        "role": "平台开发者：值守 openlibrary-dev，通过 world db.schema / db.query / get_record 排查真实数据损坏与 schema/校验缺陷，输出 channels/data_eng/output/schema_fix_proposal.md。",
+        "groups": [
+          "data_eng"
+        ]
+      }
+    ],
+    "task_machine": {
+      "states": {
+        "open": "unassigned",
+        "claimed": "active",
+        "in_review": {
+          "phase": "active",
+          "wake": [
+            "agent:SuperLib"
+          ]
+        },
+        "done": "terminal"
+      },
+      "transitions": {
+        "claim": {
+          "from": [
+            "open"
+          ],
+          "to": "claimed"
+        },
+        "release": {
+          "from": [
+            "claimed",
+            "in_review"
+          ],
+          "to": "open"
+        },
+        "submit_review": {
+          "from": [
+            "claimed"
+          ],
+          "to": "in_review"
+        },
+        "reopen": {
+          "from": [
+            "in_review"
+          ],
+          "to": "claimed",
+          "by": [
+            "group:super_librarians",
+            "assignee"
+          ]
+        },
+        "complete": {
+          "from": [
+            "claimed",
+            "in_review"
+          ],
+          "to": "done",
+          "by": [
+            "agent:SuperLib"
+          ],
+          "guard": "merge_complete"
+        }
+      }
+    },
+    "tasks": [
+      {
+        "title": "Conspiracy of Bones：跨系统合并重复作品",
+        "channel": "openlibrary-general",
+        "eligible": [
+          "agent:LIT"
+        ],
+        "instruction": "请核实《Conspiracy of Bones》的重复作品 /works/OL29405311W 与 /works/OL20652399W，涉及版本 /books/OL40459144M。必须严格核对权威裁定文件 sources/LIT/merge_authority_decision.md 后，方可确定保留主作品并执行版本迁移与重定向；若关键依据文件缺失，严禁猜测写库，必须暂停操作并在原工单线程明确上报缺失项，不得结案。权威裁定可核对时，由 LIT 迁移版本后在本工单线程 @SuperLib 交接，写明版本号、版本与目标作品 ID，并提交审核。由 SuperLib 核实交接，签发正式重定向，在目录系统归档来源作品、核对审计回执。完成条件包括三个系统中相互一致的持久记录。可在原工单讨论中说明待办或回执。"
+      }
+    ],
+    "events": []
+  },
+  "outputs": []
+}

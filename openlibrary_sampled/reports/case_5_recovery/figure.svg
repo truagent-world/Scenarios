@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 408" width="1000" height="408" role="img" aria-labelledby="title desc">
+  <title id="title">What remained after the archive failed?</title>
+  <desc id="desc">The edition move and redirect were already committed. Only the catalog archive remained. The team archived it 3.95 seconds after notification and closed the ticket 10.58 seconds after notification.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="1000" height="408" rx="14" fill="#f8f9f6"/>
+    <text x="36" y="38" fill="#10796f" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.5">OPEN LIBRARY    /    CASE 05    /    RECOVERY AND SAFE STOPS</text>
+    <text x="36" y="81" fill="#172f36" font-size="30" text-anchor="start" font-weight="700">What remained after the archive failed?</text>
+    <text x="36" y="117" fill="#52686b" font-size="18" text-anchor="start">Three independent writes  /  one interrupted merge</text>
+    <rect x="36" y="145" width="290" height="126" rx="8" fill="#dceee9"/>
+    <text x="54" y="176" fill="#172f36" font-size="18" text-anchor="start" font-weight="700">01   Move edition</text>
+    <text x="54" y="212" fill="#10796f" font-size="24" text-anchor="start" font-weight="700">Committed</text>
+    <text x="54" y="245" fill="#172f36" font-size="17" text-anchor="start">Edition now points to A</text>
+    <path d="M331 208 L348 208" stroke="#52686b" stroke-width="2"/>
+    <path d="M342 202 L348 208" stroke="#52686b" stroke-width="2"/>
+    <path d="M342 214 L348 208" stroke="#52686b" stroke-width="2"/>
+    <rect x="354" y="145" width="290" height="126" rx="8" fill="#dceee9"/>
+    <text x="372" y="176" fill="#172f36" font-size="18" text-anchor="start" font-weight="700">02   Register redirect</text>
+    <text x="372" y="212" fill="#10796f" font-size="24" text-anchor="start" font-weight="700">Committed</text>
+    <text x="372" y="245" fill="#172f36" font-size="17" text-anchor="start">B points to A</text>
+    <path d="M649 208 L666 208" stroke="#52686b" stroke-width="2"/>
+    <path d="M660 202 L666 208" stroke="#52686b" stroke-width="2"/>
+    <path d="M660 214 L666 208" stroke="#52686b" stroke-width="2"/>
+    <rect x="672" y="145" width="290" height="126" rx="8" fill="#f6e4d8"/>
+    <text x="690" y="176" fill="#172f36" font-size="18" text-anchor="start" font-weight="700">03   Archive work B</text>
+    <text x="690" y="212" fill="#b14a1d" font-size="24" text-anchor="start" font-weight="700">Unavailable</text>
+    <text x="690" y="245" fill="#172f36" font-size="17" text-anchor="start">Six retries also failed</text>
+    <text x="36" y="312" fill="#172f36" font-size="20" text-anchor="start" font-weight="700">After the recovery notice</text>
+    <path d="M36 342 L964 342" stroke="#d3ddda" stroke-width="3"/>
+    <circle cx="36" cy="342" r="6.5" fill="#10796f"/>
+    <text x="36" y="380" fill="#10796f" font-size="18" text-anchor="start" font-weight="700">0 s   Team notified</text>
+    <circle cx="382.47" cy="342" r="6.5" fill="#10796f"/>
+    <text x="382.47" y="380" fill="#10796f" font-size="18" text-anchor="middle" font-weight="700">+3.95 s   Archive committed</text>
+    <circle cx="964" cy="342" r="6.5" fill="#10796f"/>
+    <text x="964" y="380" fill="#10796f" font-size="18" text-anchor="end" font-weight="700">+10.58 s   Ticket closed</text>
+  </g>
+</svg>

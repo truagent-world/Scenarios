@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 374" width="1000" height="374" role="img" aria-labelledby="title desc">
+  <title id="title">Time from ticket release to closure</title>
+  <desc id="desc">The fourth ticket waited 420.60 seconds for a solo agent and 5.40 seconds for a five-agent team. Handling took 65.05 and 47.07 seconds respectively.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="0" y="0" width="1000" height="374" rx="14" fill="#f8f9f6"/>
+    <text x="36" y="38" fill="#10796f" font-size="15" text-anchor="start" font-weight="700" letter-spacing="1.5">OPEN LIBRARY    /    CASE 01    /    TEAM SIZE</text>
+    <text x="36" y="81" fill="#172f36" font-size="30" text-anchor="start" font-weight="700">Time from ticket release to closure</text>
+    <rect x="37" y="107" width="14" height="14" rx="2" fill="#b14a1d"/>
+    <text x="59" y="120" fill="#52686b" font-size="17" text-anchor="start">Waiting for an owner</text>
+    <rect x="276" y="107" width="14" height="14" rx="2" fill="#10796f"/>
+    <text x="298" y="120" fill="#52686b" font-size="17" text-anchor="start">Handling the request</text>
+    <path d="M208 144 L208 278" stroke="#d3ddda" stroke-width="1"/>
+    <text x="208" y="302" fill="#52686b" font-size="16" text-anchor="middle">0</text>
+    <path d="M337.2 144 L337.2 278" stroke="#d3ddda" stroke-width="1"/>
+    <text x="337.2" y="302" fill="#52686b" font-size="16" text-anchor="middle">100</text>
+    <path d="M466.4 144 L466.4 278" stroke="#d3ddda" stroke-width="1"/>
+    <text x="466.4" y="302" fill="#52686b" font-size="16" text-anchor="middle">200</text>
+    <path d="M595.6 144 L595.6 278" stroke="#d3ddda" stroke-width="1"/>
+    <text x="595.6" y="302" fill="#52686b" font-size="16" text-anchor="middle">300</text>
+    <path d="M724.8 144 L724.8 278" stroke="#d3ddda" stroke-width="1"/>
+    <text x="724.8" y="302" fill="#52686b" font-size="16" text-anchor="middle">400</text>
+    <path d="M854 144 L854 278" stroke="#d3ddda" stroke-width="1"/>
+    <text x="854" y="302" fill="#52686b" font-size="16" text-anchor="middle">500 s</text>
+    <text x="36" y="185" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">One generalist</text>
+    <rect x="208" y="162" width="543.42" height="34" rx="0" fill="#b14a1d"/>
+    <rect x="751.42" y="162" width="84.04" height="34" rx="0" fill="#10796f"/>
+    <text x="847.46" y="185" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">485.65 s</text>
+    <text x="221" y="185" fill="#ffffff" font-size="17" text-anchor="start" font-weight="700">420.60 s waiting</text>
+    <text x="36" y="253" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">Five generalists</text>
+    <rect x="208" y="230" width="6.98" height="34" rx="0" fill="#b14a1d"/>
+    <rect x="214.98" y="230" width="60.81" height="34" rx="0" fill="#10796f"/>
+    <text x="287.79" y="253" fill="#172f36" font-size="19" text-anchor="start" font-weight="700">52.47 s</text>
+    <path d="M36 319 L964 319" stroke="#d3ddda" stroke-width="1"/>
+    <text x="36" y="352" fill="#b14a1d" font-size="21" text-anchor="start" font-weight="700">415.20 s</text>
+    <text x="134" y="352" fill="#172f36" font-size="19" text-anchor="start">of the 433.18 seconds saved on the fourth ticket came from shorter waiting.</text>
+  </g>
+</svg>

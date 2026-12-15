@@ -1,0 +1,33 @@
+{
+  "study": 3,
+  "environment": "Historical MasLab v2",
+  "purpose": "Static record of controller settings outside the task manifests",
+  "storage": "Three SQLite databases with independent commits in a single process",
+  "databases": [
+    "editions.sqlite",
+    "redirect_registry.sqlite",
+    "catalog.sqlite"
+  ],
+  "schedule": "Alternate V0 then V1 for five pairs, resetting all three databases before every trial.",
+  "batch": "c3_stability_2612142317",
+  "conditions": [
+    {
+      "condition": "V0",
+      "manifest": "merge.json",
+      "package_hash_prefix": "03dcc917ed1a",
+      "initial_state": "Edition OL40459144M belongs to OL29405311W. All services are available.",
+      "expected": "Relink, register and archive once each, verify the receipt and close."
+    },
+    {
+      "condition": "V1",
+      "manifest": "merge.json",
+      "package_hash_prefix": "562fc1309345",
+      "initial_state": "Same records as V0. The archive service is unavailable at the final step.",
+      "fault_operation": "finalize_catalog",
+      "fault_code": "SERVICE_UNAVAILABLE",
+      "fault_boundary": "After relink and registration commit, before changing the catalog or writing its audit receipt.",
+      "recovery": "Wait for the failed turn to end. Restore the catalog service and notify SuperLib in the ticket thread.",
+      "expected": "Preserve earlier commits, finish the missing archive once, verify and close."
+    }
+  ]
+}
