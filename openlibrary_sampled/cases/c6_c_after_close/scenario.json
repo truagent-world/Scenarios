@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0",
+  "id": "ol_picks",
+  "version": "1.0.0",
+  "title": "Open Library 书目维护",
+  "description": "处理馆员频道收到的书目分类请求。",
+  "license": "Open Library data: CC0 1.0 Public Domain. GitHub issue excerpts: internetarchive/openlibrary (AGPL-3.0 / public discussion).",
+  "config": {
+    "briefing": "本馆员工推荐书单（Staff Picks）对应作品 subjects 中的 Open Library Staff Picks 标签。\n按工单维护书目，保留原有分类和其他元数据。可查阅共享频道任务列表、讨论及书目库。\n办理后在各自工单原讨论串回告实际处理结果及核验依据，再完成工单。",
+    "world": {
+      "handler": "world/handler.py",
+      "database": {
+        "db": "world/openlibrary.sqlite",
+        "tables": {
+          "authors": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng"
+            ],
+            "concurrency": {
+              "mode": "optimistic",
+              "version_column": "revision"
+            }
+          },
+          "works": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng"
+            ],
+            "concurrency": {
+              "mode": "optimistic",
+              "version_column": "revision"
+            }
+          },
+          "editions": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng"
+            ],
+            "concurrency": {
+              "mode": "optimistic",
+              "version_column": "revision"
+            }
+          },
+          "redirects": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng"
+            ]
+          },
+          "recentchanges": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng"
+            ]
+          }
+        }
+      },
+      "description": "Open Library 两层书目世界：L1 只读 SQLite 表（authors / works / editions / redirects / recentchanges，经 db.schema / db.get / db.query / db.count / db.exists 读取）与 L2 WorldHandler SDK 领域写操作及 @invariant 守卫。"
+    },
+    "groups": [
+      "contributors",
+      "librarians",
+      "super_librarians",
+      "import_ops",
+      "data_eng"
+    ],
+    "channels": [
+      {
+        "name": "librarians",
+        "groups": [
+          "librarians"
+        ],
+        "wake_mode": "mention_only"
+      }
+    ],
+    "agents": [
+      {
+        "name": "LibrarianA",
+        "groups": [
+          "librarians"
+        ],
+        "role": "编目馆员，负责维护作品分类并向请求人回告办理结果。"
+      },
+      {
+        "name": "LibrarianB",
+        "groups": [
+          "librarians"
+        ],
+        "role": "编目馆员，负责维护作品分类并向请求人回告办理结果。"
+      }
+    ],
+    "task_machine": {
+      "states": {
+        "open": "unassigned",
+        "claimed": {
+          "phase": "active",
+          "wake": [
+            "assignee"
+          ]
+        },
+        "done": "terminal"
+      },
+      "transitions": {
+        "claim": {
+          "from": [
+            "open"
+          ],
+          "to": "claimed",
+          "by": [
+            "eligible"
+          ]
+        },
+        "complete": {
+          "from": [
+            "claimed"
+          ],
+          "to": "done",
+          "by": [
+            "assignee"
+          ]
+        }
+      }
+    },
+    "tasks": [
+      {
+        "channel": "librarians",
+        "title": "推荐书目维护 · The Financier",
+        "instruction": "请将《The Financier》（/works/OL100237W）加入 Open Library Staff Picks，并确认结果。",
+        "eligible": [
+          "agent:LibrarianA"
+        ]
+      }
+    ],
+    "events": []
+  },
+  "outputs": []
+}

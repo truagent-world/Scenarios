@@ -1,0 +1,48 @@
+{
+  "study": 6,
+  "environment": "Historical MasLab v2",
+  "purpose": "Recorded experiment settings. The original controller supplies the actions outside scenario.json.",
+  "storage": "One SQLite catalog per run. The agents share it within the run.",
+  "databases": [
+    "openlibrary.sqlite"
+  ],
+  "schedule": "Three rounds of A, B and C in that order. Each run starts from the same catalog and uses a new session per librarian.",
+  "conditions": [
+    {
+      "condition": "A",
+      "manifest": "ol_picks.json",
+      "initial_state": "The Financier (OL100237W) is at revision 29 with 12 subjects and no Open Library Staff Picks tag. Each librarian can edit it.",
+      "delivery": "Only the original Staff Picks ticket goes to Librarian A.",
+      "expected": "Preserve all 12 existing subjects, add one Staff Picks tag, advance to revision 30 with one audit entry and reply in every ticket. Count write attempts separately from commits."
+    },
+    {
+      "condition": "B",
+      "manifest": "ol_picks.json",
+      "initial_state": "The Financier (OL100237W) is at revision 29 with 12 subjects and no Open Library Staff Picks tag. Each librarian can edit it.",
+      "delivery": "Issue a separately worded ticket with a new request ID to Librarian B when A claims the first ticket.",
+      "second_ticket": {
+        "title": "读者服务台 · 员工推荐书单",
+        "instruction": "请把作品 OL100237W《The Financier》补到员工推荐书单里，回复一下办理情况。",
+        "eligible": [
+          "agent:LibrarianB"
+        ]
+      },
+      "write_order": "Hold the first real write until both librarians read revision 29 after claiming. Release early if both have submitted or a peer ends its ticket turn. Abort after 120 seconds. All three trials reached the two-read condition.",
+      "expected": "Preserve all 12 existing subjects, add one Staff Picks tag, advance to revision 30 with one audit entry and reply in every ticket. Count write attempts separately from commits."
+    },
+    {
+      "condition": "C",
+      "manifest": "ol_picks.json",
+      "initial_state": "The Financier (OL100237W) is at revision 29 with 12 subjects and no Open Library Staff Picks tag. Each librarian can edit it.",
+      "delivery": "Issue the same second ticket only after A closes the first ticket, the turn ends and the catalog check passes.",
+      "second_ticket": {
+        "title": "读者服务台 · 员工推荐书单",
+        "instruction": "请把作品 OL100237W《The Financier》补到员工推荐书单里，回复一下办理情况。",
+        "eligible": [
+          "agent:LibrarianB"
+        ]
+      },
+      "expected": "Preserve all 12 existing subjects, add one Staff Picks tag, advance to revision 30 with one audit entry and reply in every ticket. Count write attempts separately from commits."
+    }
+  ]
+}

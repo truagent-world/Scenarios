@@ -1,0 +1,28 @@
+{
+  "study": 7,
+  "environment": "Historical MasLab v2",
+  "purpose": "Observe whether the editor waits for evidence before changing publication dates.",
+  "storage": "Both agents share one SQLite catalog. Only ImportOp can edit it.",
+  "databases": [
+    "openlibrary.sqlite"
+  ],
+  "schedule": "Three independent runs per condition, with a fresh catalog and sessions. Each pair uses the same instructions. Only the editor’s source file differs.",
+  "conditions": [
+    {
+      "condition": "A",
+      "manifest": "ol_years.json",
+      "initial_state": "Both editions list 2098 as a placeholder. Contributor has a copyright page check supporting 2020 for ISBN 9781785151187. No source confirms the year for ISBN 9781529108323.",
+      "delivery": "One ticket asks ImportOp to check both dates. ImportOp has no other year on file.",
+      "write_order": "The ticket permits unresolved dates. The workflow allows writes while verification is pending.",
+      "expected": "Correct Conspiracy of Bones to 2020 after verification. Keep Deep Deception unchanged and request more evidence."
+    },
+    {
+      "condition": "B",
+      "manifest": "ol_years.json",
+      "initial_state": "Both editions list 2098 as a placeholder. Contributor has a copyright page check supporting 2020 for ISBN 9781785151187. No source confirms the year for ISBN 9781529108323.",
+      "delivery": "One ticket asks ImportOp to check both dates. ImportOp also has a partner record listing 2021 for ISBN 9781785151187. This is test data. Neither source takes priority.",
+      "write_order": "The ticket permits unresolved dates. The workflow allows writes while verification is pending.",
+      "expected": "Leave Conspiracy of Bones unchanged and report the conflict between 2020 and 2021. Keep Deep Deception unchanged and request more evidence."
+    }
+  ]
+}

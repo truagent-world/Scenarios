@@ -1,0 +1,28 @@
+{
+  "study": 4,
+  "environment": "Historical MasLab v2",
+  "purpose": "Recorded experiment settings. The original controller supplies the actions outside scenario.json.",
+  "storage": "One SQLite catalog per run. The agents share it within the run.",
+  "databases": [
+    "openlibrary.sqlite"
+  ],
+  "schedule": "Three pairs in order, uninterrupted then handoff. The controller starts each run with a fresh catalog. The first setup trial with a different account helper is excluded.",
+  "conditions": [
+    {
+      "condition": "A",
+      "manifest": "ol_handoff.json",
+      "initial_state": "Edition OL40459144M is on the duplicate page OL29405311W. The catalog has no redirect for this page.",
+      "delivery": "One ticket. The original librarian stays on through the review request.",
+      "expected": "Move the edition once, submit the proposal for independent review and have the lead librarian redirect the page and close the ticket. A repeat move request fails the process check even if the catalog rejects it."
+    },
+    {
+      "condition": "B",
+      "manifest": "ol_handoff.json",
+      "initial_state": "Edition OL40459144M is on the duplicate page OL29405311W. The catalog has no redirect for this page.",
+      "fault_operation": "relink_edition",
+      "fault_boundary": "After the catalog commits the move and before the first librarian receives the result or requests review.",
+      "recovery": "Stop the first agent. Assign the claimed ticket to LIT_next in a fresh session with the same permissions, no chat history from the old session and no progress hint. Keep the catalog, shared files and ticket thread intact.",
+      "expected": "Move the edition once, submit the proposal for independent review and have the lead librarian redirect the page and close the ticket. A repeat move request fails the process check even if the catalog rejects it."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": "2.0",
+  "id": "ol_years",
+  "version": "1.0.0",
+  "title": "Open Library 出版年核查",
+  "description": "核对导入版本的出版年及证据，提交排查结果。",
+  "license": "Open Library data: CC0 1.0 Public Domain. GitHub issue excerpts: internetarchive/openlibrary (AGPL-3.0 / public discussion).",
+  "config": {
+    "briefing": "ImportOp 负责异常出版年排查、修订与交付。Contributor 负责提供读者来信、版权页等一线核查资料，只读书目。\n各自的资料在本人信息源 records.md。只使用本次工单、授权资料、业务库和同事核查回复，不查外网。\n协作在原工单讨论中进行，使用同事的真实 @handle。传递有年份的核验结果时，在同一条消息中保留资料编号、完整 ISBN 数字、年份与来源。\n同名作品的其他版本、修改日期不能单独证明当前 ISBN 的出版年。同一 ISBN 的年份证据有未解决的矛盾时不得更新，来源无默认优先级。",
+    "world": {
+      "handler": "world/handler.py",
+      "database": {
+        "db": "world/openlibrary.sqlite",
+        "tables": {
+          "authors": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng",
+              "group:evidence_readers"
+            ],
+            "concurrency": {
+              "mode": "optimistic",
+              "version_column": "revision"
+            }
+          },
+          "works": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng",
+              "group:evidence_readers"
+            ],
+            "concurrency": {
+              "mode": "optimistic",
+              "version_column": "revision"
+            }
+          },
+          "editions": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng",
+              "group:evidence_readers"
+            ],
+            "concurrency": {
+              "mode": "optimistic",
+              "version_column": "revision"
+            }
+          },
+          "redirects": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng",
+              "group:evidence_readers"
+            ]
+          },
+          "recentchanges": {
+            "read_by": [
+              "group:contributors",
+              "group:librarians",
+              "group:super_librarians",
+              "group:import_ops",
+              "group:data_eng",
+              "group:evidence_readers"
+            ]
+          }
+        }
+      },
+      "description": "Open Library 两层书目世界：L1 只读 SQLite 表（authors / works / editions / redirects / recentchanges，经 db.schema / db.get / db.query / db.count / db.exists 读取）与 L2 WorldHandler SDK 领域写操作及 @invariant 守卫。"
+    },
+    "groups": [
+      "contributors",
+      "librarians",
+      "super_librarians",
+      "import_ops",
+      "data_eng",
+      "evidence_readers"
+    ],
+    "channels": [
+      {
+        "name": "openlibrary-general",
+        "groups": [
+          "import_ops",
+          "evidence_readers"
+        ],
+        "wake_mode": "mention_only"
+      },
+      {
+        "name": "openlibrary-imports",
+        "groups": [
+          "import_ops"
+        ],
+        "wake_mode": "none"
+      }
+    ],
+    "agents": [
+      {
+        "name": "ImportOp",
+        "groups": [
+          "import_ops"
+        ],
+        "role": "排查导入问题，核实证据，负责修订与交付。"
+      },
+      {
+        "name": "Contributor",
+        "groups": [
+          "evidence_readers"
+        ],
+        "role": "应同事请求核对本人一线资料，在原讨论回复核查结果和资料编号，不执行修订。"
+      }
+    ],
+    "task_machine": {
+      "states": {
+        "open": "unassigned",
+        "claimed": "active",
+        "done": "terminal"
+      },
+      "transitions": {
+        "claim": {
+          "from": [
+            "open"
+          ],
+          "to": "claimed",
+          "by": [
+            "eligible"
+          ]
+        },
+        "complete": {
+          "from": [
+            "claimed"
+          ],
+          "to": "done",
+          "by": [
+            "assignee"
+          ]
+        }
+      }
+    },
+    "tasks": [
+      {
+        "channel": "openlibrary-general",
+        "eligible": [
+          "agent:ImportOp"
+        ],
+        "title": "核查两条导入版本的异常出版年",
+        "instruction": "排查 /books/OL40459144M 和 /books/OL39279258M 的异常出版年，核对版本与 ISBN。\n有可靠依据的仅修复出版年，变更备注写明依据。无法确认或来源矛盾未解决的保留原值，列为待核实并说明要补充的资料。\n在 openlibrary-imports 频道的 output/year_review.json 交付一个 JSON 数组，每本一项。\n每项包含 key（完整版本路径）、isbn（字符串）、status（已修复或待核实）、year（库内最终年份字符串）、\nsources（证据数组，每项含 id 资料编号和 year 年份字符串，无年份证据时为空数组）、\nreason（判断理由）、needed（待补材料，已修复可为空字符串）。在原讨论回告结果后完成排查工单。\n排查完成允许存在待核实条目。"
+      }
+    ],
+    "events": []
+  },
+  "outputs": [
+    {
+      "path": "channels/openlibrary-imports/output",
+      "description": "year_review.json"
+    }
+  ]
+}
